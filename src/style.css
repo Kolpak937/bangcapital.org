@@ -20,7 +20,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* header */
 .head{position:fixed;inset:0 0 auto;z-index:10;height:var(--head);padding:0 var(--pad);display:flex;align-items:center;gap:32px;transition:background-color .3s,height .3s}
 .past .head{background:var(--panel);height:68px}
-.brand{margin-right:auto;font-size:20px;font-weight:600;line-height:44px;text-decoration:none;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:.6em;margin-right:auto;font-size:20px;font-weight:600;line-height:44px;text-decoration:none;white-space:nowrap}
+.brand svg{height:1.4em;width:auto;fill:currentColor;flex:none}
 .brand b{font-weight:600;letter-spacing:.3em}
 .nav{display:flex;gap:32px;font-size:16px}
 .nav a{text-decoration:none;line-height:44px}

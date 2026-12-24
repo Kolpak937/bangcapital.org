@@ -96,9 +96,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* portrait: object above, words below */
 @media (max-aspect-ratio:1/1){
 :root{--pad:clamp(20px,5.6vw,72px);--head:clamp(64px,8vh,92px)}
-.stage{--tabs:clamp(44px,8vh,92px);--art:52%}
+.stage{--tabs:clamp(44px,8vh,92px);--art:53%;--drop:clamp(12px,2.8vh,30px)}
 #field{height:var(--art)}
-.view{left:4%;right:4%;top:var(--head);bottom:calc(100% - var(--art) + 2%)}
+.view{left:4%;right:4%;top:calc(var(--head) + var(--drop));bottom:calc(100% - var(--art) + 1.6%)}
 .panels{top:var(--art);width:auto;right:var(--pad);align-items:start;padding:clamp(6px,1.4vh,24px) 0 0}
 .panel h1,.panel h3{font-size:clamp(30px,min(9.8vw,5.6vh),84px)}
 .panel p{font-size:clamp(15px,min(4.3vw,2.3vh),24px)}
@@ -122,13 +122,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .acts .btn{flex:1 1 200px}
 }
 /* short phones */
-@media (max-width:720px) and (max-aspect-ratio:1/1) and (max-height:700px){
+@media (max-width:720px) and (max-aspect-ratio:1/1) and (max-height:760px){
 :root{--head:58px}
-.stage{--art:46%}
+.stage{--art:48.5%;--drop:20px}
 .panel .btn{min-height:46px;padding:0 24px}
 }
 @media (max-width:720px) and (max-aspect-ratio:1/1) and (max-height:600px){
-.stage{--art:41%;--tabs:24px}
+.stage{--art:41.5%;--tabs:24px;--drop:8px}
 .panel h1,.panel h3{font-size:28px}
 .panel p{line-height:1.5}
 }

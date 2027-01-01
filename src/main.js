@@ -87,6 +87,9 @@ const openPrivacy = () => { if (location.hash === '#privacy') { const d = $('#pr
 addEventListener('hashchange', openPrivacy);
 $$('a[href="#privacy"]').forEach((a) => a.addEventListener('click', () => { $('#privacy').open = true; }));
 
+/* the footer year follows the calendar; the one in the page is for visitors without scripts */
+$('#year').textContent = Math.max(2027, new Date().getFullYear());
+
 const copy = $('#copy');
 copy.addEventListener('click', async () => {
   const label = 'Copy address';

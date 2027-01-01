@@ -7,6 +7,7 @@ One-page website of BANG Capital Kft. Static files served by GitHub Pages, with 
 | `index.html` | All text and SEO data |
 | `src/style.css` | Layout and both colour themes |
 | `src/main.js` | Theme switch, scrolling story, phone menu |
+| `src/glass.js` | The bent rim of the glass menu (Chromium only) |
 | `src/field.js` | The 3D sliver field (plain WebGL2) |
 | `assets/` | Built files that the page loads |
 | `approach/`, `contact/` and similar | Redirects from the old WordPress addresses |

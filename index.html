@@ -24,9 +24,9 @@
 <link rel="icon" href="assets/icon-96.png?v=3" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3">
 <link rel="manifest" href="site.webmanifest">
-<script>(function(d){d.classList.add('js');var t;try{t=localStorage.getItem('bang-theme')}catch(e){}d.dataset.theme=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'})(document.documentElement)</script>
-<link rel="stylesheet" href="assets/style.css?v=8a2be010">
-<script type="module" src="assets/app.js?v=9691abc4"></script>
+<script>(function(d){d.classList.add('js');d.classList.add('mini');var t;try{t=localStorage.getItem('bang-theme')}catch(e){}d.dataset.theme=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'})(document.documentElement)</script>
+<link rel="stylesheet" href="assets/style.css?v=6abe07cb">
+<script type="module" src="assets/app.js?v=123651ff"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://bangcapital.org/#org","name":"BANG Capital","legalName":"BANG Capital Kft.","url":"https://bangcapital.org/","logo":"https://bangcapital.org/assets/logo.png","image":"https://bangcapital.org/assets/og.jpg?v=2","description":"A private single-family office that invests its own capital in real estate, public markets, venture and digital assets.","email":"hello@bangcapital.org","identifier":{"@type":"PropertyValue","propertyID":"Hungarian company registration number","value":"01-09-458184"},"address":{"@type":"PostalAddress","streetAddress":"Aranyeső utca 8.","postalCode":"1184","addressLocality":"Budapest","addressCountry":"HU"}},
@@ -38,20 +38,26 @@
 <body>
 <a class="skip" href="#approach">Skip to content</a>
 <header class="head">
+<button class="icon" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+<svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5h18M3 15.5h18"/></svg>
+<svg class="fold" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5h17v14h-17zM9.5 5v14"/></svg>
+</button>
 <a class="brand" href="#top"><svg viewBox="0 0 68 82" aria-hidden="true"><path d="M0 0H20V34.5H0ZM0 39.5H20V82H0ZM25 0H43.75A17.25 17.25 0 0 1 43.75 34.5H25ZM25 39.5H46.75A21.25 21.25 0 0 1 46.75 82H25Z"/></svg><span><b>BANG</b> Capital</span></a>
-<nav class="nav" id="nav" aria-label="Main">
-<a href="#what-we-do">What We Do</a>
-<a href="#approach">Approach</a>
-<a href="#contact">Contact</a>
-</nav>
 <button class="icon" id="theme" type="button" aria-label="Switch theme">
 <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
 <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg>
 </button>
-<button class="icon" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5h18M3 15.5h18"/></svg>
-</button>
 </header>
+<nav class="nav" id="nav" aria-label="Main">
+<i class="pill" aria-hidden="true"></i>
+<a href="#what-we-do"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5V9l8-5.5L20 9v11.5zM9.5 20.5v-6h5v6"/></svg><span>Real Estate</span></a>
+<a href="#public-markets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3.5v17h17M7.5 15.5l4-5 3.5 3 5-7"/></svg><span>Public Markets</span></a>
+<a href="#venture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5v-9M12 13.5c0-4-2.8-6-7.5-6 0 4 2.8 6 7.5 6zM12 11.5c0-4 2.800-7 7.5-7 0 4.500-2.800 7-7.5 7z"/></svg><span>Venture &amp; Startups</span></a>
+<a href="#digital-assets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg><span>Digital Assets</span></a>
+<a href="#approach" class="gap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM15.500 8.500l-2 5-5 2 2-5z"/></svg><span>Approach</span></a>
+<a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 5.500h17v13h-17zM3.500 6.500l8.500 6.500 8.500-6.500"/></svg><span>Contact</span></a>
+</nav>
+<div class="scrim" id="scrim"></div>
 
 <main>
 <section class="story" id="story" aria-label="What we do">

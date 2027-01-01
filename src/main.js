@@ -1,4 +1,5 @@
 import { mount } from './field.js';
+import { glass } from './glass.js';
 
 const root = document.documentElement;
 const $ = (s, el = document) => el.querySelector(s);
@@ -23,11 +24,31 @@ system.addEventListener('change', () => { if (!saved()) setTheme(system.matches 
 
 /* the pinned story: scrolling moves through the tree and the four directions */
 const story = $('#story'), panels = $$('.panel'), tabs = $$('.tabs a'), marks = $$('.mark');
+const nav = $('#nav'), links = $$('a', nav), pill = $('.pill'), later = [$('#approach'), $('#contact')];
+let here = -1;
+/* the highlight in the side menu slides to the section on screen */
+function mark(i) {
+  if (i === here) return; here = i;
+  links.forEach((a, k) => { if (k === i) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+  pill.style.opacity = i < 0 ? 0 : 1;
+  slide();
+}
+/* it stretches on the way, like a drop */
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let drop = null;
+function slide(jump) {
+  if (here < 0) { drop = null; return; }
+  const y = links[here].offsetTop, to = `translateY(${y}px)`, was = drop; drop = y; pill.style.transform = to;
+  if (jump || was === null || was === y || calm.matches) return;
+  pill.animate([{ transform: `translateY(${was}px)` }, { transform: `translateY(${(was + y) / 2}px) scale(.86,${1 + Math.min(.6, Math.abs(y - was) / 130)})`, offset: .4 }, { transform: `${to} scale(1.05,.94)`, offset: .75 }, { transform: to }], { duration: 520, easing: 'ease-out' });
+}
 let at = 0;
 function place() {
   const r = story.getBoundingClientRect(), step = marks[1].offsetTop - marks[0].offsetTop;
   const i = Math.max(0, Math.min(marks.length - 1, Math.round(-r.top / step)));
   root.classList.toggle('past', r.bottom < innerHeight * .5);
+  const end = innerHeight + scrollY > root.scrollHeight - 4, low = later.map((e) => e.getBoundingClientRect().top < innerHeight * .5);
+  mark(low[1] || end ? 5 : low[0] ? 4 : i - 1);
   if (i === at) return; at = i; paint();
 }
 function paint() {
@@ -37,14 +58,28 @@ function paint() {
 }
 let queued = false;
 addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; place(); }); } }, { passive: true });
-addEventListener('resize', place);
+addEventListener('resize', () => { slide(true); place(); });
 
-/* phone menu */
-const menu = $('#menu'), nav = $('#nav');
-const toggle = (open) => { root.classList.toggle('menu-open', open); menu.setAttribute('aria-expanded', open); menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
-menu.addEventListener('click', () => toggle(!root.classList.contains('menu-open')));
-nav.addEventListener('click', (e) => { if (e.target.closest('a')) toggle(false); });
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { toggle(false); menu.focus(); } });
+/* the side menu: folds to icons on wide screens, slides in as a drawer on the others */
+const menu = $('#menu'), wide = matchMedia('(min-width:900px) and (min-height:560px) and (min-aspect-ratio:1/1)');
+const behind = [$('.skip'), $('main'), $('.foot')];
+const label = () => {
+  const open = wide.matches ? !root.classList.contains('mini') : root.classList.contains('menu-open');
+  menu.setAttribute('aria-expanded', open);
+  menu.setAttribute('aria-label', wide.matches ? (open ? 'Fold menu' : 'Unfold menu') : open ? 'Close menu' : 'Open menu');
+};
+const drawer = (open) => { root.classList.toggle('menu-open', open); behind.forEach((e) => { e.inert = open; }); label(); };
+menu.addEventListener('click', () => {
+  if (wide.matches) { root.classList.toggle('mini'); label(); if (calm.matches) lens(); return; }
+  const open = !root.classList.contains('menu-open'); drawer(open);
+  if (open) links[0].focus({ preventScroll: true });
+});
+nav.addEventListener('click', (e) => { if (e.target.closest('a') && !wide.matches) drawer(false); });
+$('#scrim').addEventListener('click', () => drawer(false));
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { drawer(false); menu.focus(); } });
+wide.addEventListener('change', () => { drawer(false); slide(true); lens(); });
+label();
+const lens = glass(nav, () => wide.matches);
 
 /* the privacy notice opens when someone links to it */
 const openPrivacy = () => { if (location.hash === '#privacy') { const d = $('#privacy'); d.open = true; d.scrollIntoView(); } };

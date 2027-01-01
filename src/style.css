@@ -177,7 +177,8 @@ body{font-size:22px}
 .brand{left:36px;top:26px;gap:14px}
 .brand svg{height:30px}
 .brand span{transition:opacity .25s}
-.past .brand span{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+.past .brand span{opacity:0;transition:opacity .2s}
+.past .brand{width:26px}
 .bars{display:none}.fold{display:block}
 #menu{margin:0;left:26px;top:calc(var(--from) + 10px)}
 #theme{left:26px;top:calc(var(--from) + var(--tall) - 54px)}
@@ -188,8 +189,8 @@ body{font-size:22px}
 .nav .gap{margin-top:16px}
 .pill{left:8px;right:8px;border-radius:24px}
 .nav span{transition:opacity .25s .12s}
-.mini .nav span{position:absolute;left:calc(100% + 18px);padding:0 16px;line-height:38px;border-radius:19px;background:var(--btn);color:var(--btn-text);font-size:15px;opacity:0;visibility:hidden;pointer-events:none;transform:translateX(-8px);transition:opacity .15s,transform .25s cubic-bezier(.2,.9,.25,1)}
-.mini .nav a:is(:hover,:focus-visible) span{opacity:1;visibility:visible;transform:none}
+.mini .nav span{position:absolute;left:calc(100% + 18px);padding:0 16px;line-height:38px;border-radius:19px;background:var(--btn);color:var(--btn-text);font-size:15px;opacity:0;pointer-events:none;transform:translateX(-8px);transition:opacity .15s,transform .25s cubic-bezier(.2,.9,.25,1)}
+.mini .nav a:is(:hover,:focus-visible) span{opacity:1;transform:none}
 .scrim,.tabs{display:none}
 .stage{--tabs:0px}
 .view{left:49%;bottom:9%}

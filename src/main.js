@@ -69,10 +69,11 @@ const label = () => {
   menu.setAttribute('aria-label', wide.matches ? (open ? 'Fold menu' : 'Unfold menu') : open ? 'Close menu' : 'Open menu');
 };
 const drawer = (open) => { root.classList.toggle('menu-open', open); behind.forEach((e) => { e.inert = open; }); label(); };
-menu.addEventListener('click', () => {
+menu.addEventListener('click', (e) => {
   if (wide.matches) { root.classList.toggle('mini'); label(); if (calm.matches) lens(); return; }
   const open = !root.classList.contains('menu-open'); drawer(open);
-  if (open) links[0].focus({ preventScroll: true });
+  /* keyboard users go straight to the first item; a tap leaves no focus ring */
+  if (open && !e.detail) links[0].focus({ preventScroll: true });
 });
 nav.addEventListener('click', (e) => { if (e.target.closest('a') && !wide.matches) drawer(false); });
 $('#scrim').addEventListener('click', () => drawer(false));
